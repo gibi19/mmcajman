@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Metro Medical Centre | Ajman</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        teal: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 900: '#134e4a' },
+                        emerald: { 500: '#10b981', 600: '#059669' }
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                        'marquee-slow': 'marquee 40s linear infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' }
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Progress Bar */
+        .progress-container { width: 100%; height: 4px; position: fixed; top: 0; left: 0; z-index: 100; background: transparent; }
+        .progress-bar { height: 4px; background: linear-gradient(to right, #14b8a6, #059669); width: 0%; border-radius: 0 2px 2px 0; }
+        
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Shine Effect */
+        .shine-effect { position: relative; overflow: hidden; }
+        .shine-effect::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-20deg); animation: shine 3s infinite; z-index: 1;
+        }
+        @keyframes shine { 100% { left: 200%; } }
+
+        /* Scroll Reveals */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Live Animated Background */
+        .hero-bg-animated {
+            background: linear-gradient(-45deg, #ffffff, #f0fdfa, #ccfbf1, #e0f2fe);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .floating-particle {
+            position: absolute;
+            animation: floatParticle 6s ease-in-out infinite;
+            opacity: 0.5;
+        }
+        .part-delay-1 { animation-delay: 1s; }
+        .part-delay-2 { animation-delay: 2s; }
+        .part-delay-3 { animation-delay: 3s; }
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            50% { transform: translateY(-25px) scale(1.1) rotate(5deg); }
+        }
+
+        /* Healthcare Live Animations */
+        .ekg-line {
+            stroke-dasharray: 3000;
+            stroke-dashoffset: 3000;
+            animation: drawEkg 6s linear infinite;
+        }
+        @keyframes drawEkg {
+            0% { stroke-dashoffset: 3000; opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+        .pulse-ring {
+            position: absolute;
+            border-radius: 50%;
+            animation: ripple 3s linear infinite;
+            z-index: 0;
+        }
+        @keyframes ripple {
+            0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4); transform: scale(0.8); }
+            100% { box-shadow: 0 0 0 40px rgba(20, 184, 166, 0); transform: scale(1.5); }
+        }
+
+        /* 3D Flip Cards for Doctors */
+        .flip-card { perspective: 1000px; height: 380px; background-color: transparent; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); transform-style: preserve-3d; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .doc-card:hover .flip-card-inner { transform: rotateY(180deg); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3); }
+        .flip-card-front, .flip-card-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1rem; overflow: hidden; }
+        .flip-card-front { background-color: #f0fdfa; z-index: 2;}
+        .flip-card-back { transform: rotateY(180deg); background-color: #ffffff; padding: 1.5rem; display: flex; flex-direction: column; text-align: left; border: 2px solid #ccfbf1; z-index: 1;}
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900 overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="pageLoader" class="fixed inset-0 z-[100] bg-teal-50 flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="relative flex items-center justify-center mb-4">
+            <i data-lucide="heart-pulse" class="w-20 h-20 text-teal-600 relative z-10"></i>
+            <div class="absolute inset-0 border-4 border-teal-400 rounded-full animate-ping opacity-75"></div>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 tracking-widest animate-pulse">METRO<span class="text-teal-600">MEDICAL</span></h2>
+        <p class="text-teal-600 text-sm font-bold mt-2 animate-pulse">Loading Care...</p>
+    </div>
+
+    <div class="progress-container"><div class="progress-bar" id="scrollProgress"></div></div>
+    
+   <!-- Lucide CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/971528906526"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="fixed bottom-6 right-4 sm:right-6 z-50 bg-green-500 text-white p-3.5 sm:p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center group">
+
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+
+    <span class="absolute right-14 bg-white text-slate-800 text-sm font-bold px-3 py-1 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none hidden sm:block">
+        Chat with us
+    </span>
+</a>
+
+<script>
+  lucide.createIcons();
+</script>
+
+    <!-- Floating Chatbot Toggle -->
+    <button onclick="toggleChatbot()" class="fixed bottom-24 right-4 sm:right-6 z-[60] bg-slate-900 text-white p-3.5 sm:p-4 rounded-full shadow-2xl hover:bg-teal-600 hover:scale-110 transition-all duration-300 flex items-center justify-center group border-2 border-teal-500/30">
+        <div class="relative">
+            <i data-lucide="bot" class="w-6 h-6"></i>
+            <span class="absolute -top-1 -right-2 flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-white"></span>
+            </span>
+        </div>
+        <span class="absolute right-14 bg-white text-slate-800 text-sm font-bold px-3 py-1 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none hidden sm:block">AI Assistant</span>
+    </button>
+
+    <!-- Chatbot Window -->
+    <div id="chatbotWindow" class="fixed bottom-40 right-4 sm:right-6 w-[90vw] sm:w-96 bg-white rounded-2xl shadow-2xl z-[70] flex flex-col overflow-hidden transition-all duration-300 transform translate-y-4 opacity-0 pointer-events-none" style="height: 480px; max-height: 70vh;">
+        <!-- Header -->
+        <div class="bg-slate-900 p-4 flex justify-between items-center text-white border-b-4 border-teal-500">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-teal-500 rounded-full flex items-center justify-center shadow-inner"><i data-lucide="bot" class="w-5 h-5 text-white"></i></div>
+                <div>
+                    <h3 class="font-bold text-sm leading-tight">Metro Health AI</h3>
+                    <p class="text-[10px] text-teal-400 flex items-center gap-1 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span> Online 24/7</p>
+                </div>
+            </div>
+            <button onclick="toggleChatbot()" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <!-- Messages Area -->
+        <div id="chatbotMessages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50 no-scrollbar scroll-smooth pb-6">
+            <!-- Default greeting -->
+            <div class="flex items-start gap-2">
+                <div class="w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 mt-1"><i data-lucide="bot" class="w-3.5 h-3.5"></i></div>
+                <div class="bg-white border border-slate-100 p-3 rounded-2xl rounded-tl-sm shadow-sm text-sm text-slate-700 max-w-[85%]">
+                    Hello! 👋 I'm the Metro Medical AI Assistant. Please select an option from the menu to get started quickly.
+                    
+                    <!-- Added Quick Menu Options -->
+                    <div class="mt-3 flex flex-col gap-2" id="initialChatMenu">
+                        <button type="button" onclick="handleMenuClick('main', null); document.getElementById('initialChatMenu').style.display='none';" class="text-[12px] font-bold bg-teal-600 text-white border border-teal-500 px-4 py-2.5 rounded-xl hover:bg-teal-700 transition-all text-center shadow-md w-full flex justify-center items-center gap-2">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i> Open Interactive Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Input Area -->
+        <div class="p-3 bg-white border-t border-slate-100 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
+            <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
+                <input type="text" id="chatInput" placeholder="Or type your question here..." class="flex-1 bg-slate-50 border border-slate-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all autocomplete=off">
+                <button type="submit" class="w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center hover:bg-teal-600 transition-colors shrink-0 shadow-sm"><i data-lucide="send" class="w-4 h-4 ml-0.5"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.WOVwsXBi5MJoaKFjKrbSMwHaHa?pid=Api&P=0&h=180" alt="Metro Medical Centre Logo" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl shadow-sm">
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-lg sm:text-xl text-slate-900 leading-none">Metro Medical</span>
+                    <span class="text-[10px] sm:text-xs text-teal-600 font-semibold uppercase tracking-widest">Centre Ajman</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex gap-8 font-medium text-sm text-slate-600">
+                <a href="#offers" class="hover:text-teal-600 transition-colors">Offers</a>
+                <a href="#specialties" class="hover:text-teal-600 transition-colors">Specialties</a>
+                <a href="#doctors" class="hover:text-teal-600 transition-colors">Our Team</a>
+                <a href="#timetable" class="hover:text-teal-600 transition-colors">Schedule</a>
+                <a href="#insurance" class="hover:text-teal-600 transition-colors">Insurance</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="openModal('General Inquiry')" class="hidden lg:flex items-center gap-2 bg-slate-900 hover:bg-teal-600 text-white px-6 py-2.5 rounded-full font-semibold transition-all transform hover:scale-105 shadow-md">
+                    Book Visit <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button id="mobileMenuBtn" aria-label="Toggle Mobile Menu" class="md:hidden p-2 text-slate-600"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-4 shadow-lg absolute w-full z-50">
+            <a href="#offers" class="block font-medium text-slate-600" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Offers</a>
+            <a href="#specialties" class="block font-medium text-slate-600" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Specialties</a>
+            <a href="#doctors" class="block font-medium text-slate-600" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Doctors</a>
+            <a href="#timetable" class="block font-medium text-slate-600" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Schedule</a>
+            <a href="#insurance" class="block font-medium text-slate-600" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Insurance</a>
+            <button onclick="openModal('General Inquiry'); document.getElementById('mobileMenu').classList.add('hidden')" class="w-full bg-teal-600 text-white px-4 py-3 rounded-lg font-bold">Book Appointment</button>
+        </div>
+    </nav>
+
+    <header class="relative hero-bg-animated overflow-hidden pt-10 pb-20 lg:pt-20 lg:pb-32">
+        <div class="absolute top-0 left-0 w-72 h-72 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 right-0 w-72 h-72 bg-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <!-- Live EKG Heartbeat Animation -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden opacity-30 pointer-events-none z-0">
+            <svg viewBox="0 0 2000 200" class="w-full h-auto stroke-teal-500 fill-none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path class="ekg-line" d="M -100 100 L 200 100 L 230 40 L 280 160 L 320 20 L 360 140 L 390 100 L 800 100 L 830 40 L 880 160 L 920 20 L 960 140 L 990 100 L 1400 100 L 1430 40 L 1480 160 L 1520 20 L 1560 140 L 1590 100 L 2100 100" />
+            </svg>
+        </div>
+
+        <!-- Live Floating Particles with Ripples -->
+        <div class="floating-particle top-20 left-10 part-delay-1 flex items-center justify-center hidden sm:flex">
+            <div class="pulse-ring w-8 h-8"></div>
+            <i data-lucide="plus" class="text-teal-500 w-8 h-8 relative z-10"></i>
+        </div>
+        <div class="floating-particle bottom-20 left-1/3 part-delay-3 flex items-center justify-center hidden sm:flex">
+            <div class="pulse-ring w-6 h-6" style="animation-delay: 1s;"></div>
+            <i data-lucide="heart" class="text-emerald-500 w-6 h-6 relative z-10"></i>
+        </div>
+        <div class="floating-particle top-32 right-1/2 part-delay-2 flex items-center justify-center">
+            <div class="pulse-ring w-10 h-10" style="animation-delay: 2s;"></div>
+            <i data-lucide="activity" class="text-teal-400 w-10 h-10 relative z-10"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <!-- Left Content -->
+            <div class="space-y-6 sm:space-y-8 reveal-left active mt-4 lg:mt-0">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-100 text-teal-700 font-semibold text-xs sm:text-sm shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-500"></span></span>
+                        Open Today • 8 AM - 10 PM
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-100 text-amber-700 font-semibold text-xs sm:text-sm shadow-sm">
+                        <i data-lucide="clock" class="w-4 h-4"></i> Est. Wait: ~15 Mins
+                    </div>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight">
+                    Premium Healthcare.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-500">Close to Home.</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-slate-600 max-w-lg leading-relaxed">
+                    Ajman's trusted medical destination for over 15 years. Featuring expert specialists, advanced diagnostics, and holistic care under one roof.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
+                    <button onclick="openModal('General Inquiry')" class="flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 text-white px-6 sm:px-8 py-4 rounded-2xl font-bold transition-all shadow-lg hover:shadow-teal-200 hover:-translate-y-1 w-full sm:w-auto">
+                        <i data-lucide="calendar" class="w-5 h-5"></i> Book Appointment
+                    </button>
+                    <a href="tel:+97167469694" class="flex items-center justify-center gap-2 bg-white border-2 border-slate-200 hover:border-teal-600 hover:text-teal-600 text-slate-700 px-6 sm:px-8 py-4 rounded-2xl font-bold transition-all hover:-translate-y-1 w-full sm:w-auto">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i> +971 6 746 9694
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Content - Modern Image Collage -->
+            <div class="relative h-[400px] sm:h-[500px] w-full hidden lg:block reveal-right active">
+                <!-- Image 1 -->
+                <div class="absolute top-0 right-4 sm:right-10 w-3/4 h-64 sm:h-80 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white z-10 transform hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1551076805-e166946c9ebf?auto=format&fit=crop&w=800&q=80" alt="Clinic Facility" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/14b8a6/ffffff?text=Modern+Clinic+Facility';">
+                </div>
+                <!-- Image 2 -->
+                <div class="absolute bottom-0 left-0 w-2/3 h-56 sm:h-72 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white z-20 transform -translate-y-8 translate-x-8 hover:scale-105 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&w=800&q=80" alt="Doctor Consultation" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f766e/ffffff?text=Expert+Consultations';">
+                </div>
+                <!-- Floating Badge 1 -->
+                <div class="absolute top-12 left-4 sm:left-12 z-30 bg-white p-3 sm:p-4 rounded-2xl shadow-xl flex items-center gap-3 sm:gap-4 animate-bounce" style="animation-duration: 3s;">
+                    <div class="bg-emerald-100 p-2 rounded-full text-emerald-600"><i data-lucide="shield-check" class="w-5 h-5 sm:w-6 sm:h-6"></i></div>
+                    <div>
+                        <p class="text-[10px] sm:text-xs text-slate-500 font-bold uppercase">Insurance</p>
+                        <p class="text-xs sm:text-sm font-extrabold text-slate-900">100% Covered*</p>
+                    </div>
+                </div>
+                <!-- Floating Badge 2 -->
+                <div class="absolute bottom-16 right-0 z-30 bg-white p-3 sm:p-4 rounded-2xl shadow-xl flex items-center gap-3 sm:gap-4 animate-bounce" style="animation-duration: 4s;">
+                    <div class="bg-amber-100 p-2 rounded-full text-amber-500"><i data-lucide="star" class="w-5 h-5 sm:w-6 sm:h-6 fill-current"></i></div>
+                    <div>
+                        <p class="text-[10px] sm:text-xs text-slate-500 font-bold uppercase">Google Reviews</p>
+                        <p class="text-xs sm:text-sm font-extrabold text-slate-900">4.8 / 5.0 Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-slate-900 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-x-0 md:divide-x divide-slate-700">
+                <div class="text-center px-2 sm:px-4">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-teal-400 mb-1"><span class="counter" data-target="15">0</span>+</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Years Experience</p>
+                </div>
+                <div class="text-center px-2 sm:px-4">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-teal-400 mb-1"><span class="counter" data-target="50">0</span>k+</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Patients Treated</p>
+                </div>
+                <div class="text-center px-2 sm:px-4 mt-4 md:mt-0">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-teal-400 mb-1"><span class="counter" data-target="15">0</span></h3>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Specialist Doctors</p>
+                </div>
+                <div class="text-center px-2 sm:px-4 mt-4 md:mt-0">
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-teal-400 mb-1">7</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Days a Week</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="offers" class="py-16 sm:py-20 bg-teal-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-10 sm:mb-12">
+                <div>
+                    <h2 class="text-xs sm:text-sm font-bold text-teal-600 tracking-wider uppercase mb-2">Exclusive Packages</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900">Prioritize Your Health</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 items-center">
+                <!-- Left Offer: Vitamin D -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 relative group hover:shadow-xl transition-all reveal delay-100 md:mt-8">
+                    <div class="absolute top-0 right-0 bg-teal-500 text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-3xl">Every Sunday</div>
+                    <h4 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Vitamin D Essential</h4>
+                    <p class="text-slate-500 text-xs sm:text-sm mb-6">Crucial for bone health, immunity, and energy.</p>
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-3xl sm:text-4xl font-extrabold text-teal-600">AED 75</span>
+                        <span class="text-slate-400 line-through text-xs sm:text-sm font-bold">AED 200</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-xs sm:text-sm text-slate-600 font-medium">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-500 shrink-0"></i> Vitamin D3 Level Check</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-500 shrink-0"></i> Free GP Consultation</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-500 shrink-0"></i> Same Day Results</li>
+                    </ul>
+                    <button onclick="openModal('Offer: Vitamin D 75 AED')" class="w-full py-3 rounded-xl font-bold border-2 border-teal-600 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors">Book Test</button>
+                </div>
+
+                <!-- Center Highlight Offer: Full Body Checkup -->
+                <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl relative transform md:-translate-y-4 md:scale-105 shine-effect group border-2 border-teal-500 z-10 reveal delay-200">
+                    <div class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-bl-xl rounded-tr-2xl">1st to 10th Every Month</div>
+                    <div class="absolute -top-3 sm:-top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-teal-400 to-emerald-500 text-white text-[9px] sm:text-[10px] uppercase tracking-widest font-black px-3 sm:px-4 py-1 rounded-full shadow-lg whitespace-nowrap">Most Popular</div>
+                    
+                    <h4 class="text-xl sm:text-2xl font-black text-white mb-2">Full Body Checkup</h4>
+                    <p class="text-teal-100 text-xs mb-6">Comprehensive analysis including vital organs and deficiencies.</p>
+                    
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-4xl sm:text-5xl font-black text-white">199<span class="text-xl sm:text-2xl ml-1">AED</span></span>
+                        <span class="text-slate-400 line-through text-sm sm:text-lg font-bold">1000+ AED</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-x-2 gap-y-3 mb-8 text-[11px] sm:text-xs text-slate-200 font-medium">
+                        <div class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 shrink-0"></i> Thyroid (TSH)</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 shrink-0"></i> Vitamin D</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 shrink-0"></i> Liver Profile</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 shrink-0"></i> Kidney Function</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 shrink-0"></i> Urine Analysis</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 shrink-0"></i> CBC Blood Test</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="activity" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-400 shrink-0"></i> Free ECG</div>
+                        <div class="flex items-center gap-1.5"><i data-lucide="stethoscope" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 shrink-0"></i> GP Consult</div>
+                    </div>
+                    
+                    <button onclick="openModal('Offer: Full Body Checkup 199 AED')" class="w-full py-3.5 sm:py-4 rounded-xl font-bold bg-gradient-to-r from-teal-500 to-emerald-500 text-white hover:from-teal-400 hover:to-emerald-400 transition-colors shadow-lg hover:shadow-teal-500/50">Book Full Package</button>
+                </div>
+
+                <!-- Right Offer: Lipid Profile -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 relative group hover:shadow-xl transition-all reveal delay-300 md:mt-8">
+                    <div class="absolute top-0 right-0 bg-teal-500 text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-3xl">Every Sunday</div>
+                    <h4 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">Lipid Profile Test</h4>
+                    <p class="text-slate-500 text-xs sm:text-sm mb-6">Essential check for cholesterol and heart health risk.</p>
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span class="text-3xl sm:text-4xl font-extrabold text-teal-600">AED 149</span>
+                        <span class="text-slate-400 line-through text-xs sm:text-sm font-bold">AED 250</span>
+                    </div>
+                    <ul class="space-y-3 mb-8 text-xs sm:text-sm text-slate-600 font-medium">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-500 shrink-0"></i> Total Cholesterol</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-500 shrink-0"></i> HDL & LDL Levels</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-500 shrink-0"></i> Triglycerides</li>
+                    </ul>
+                    <button onclick="openModal('Offer: Lipid Profile 149 AED')" class="w-full py-3 rounded-xl font-bold border-2 border-teal-600 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors">Book Sunday Offer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specialties" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 sm:mb-4 text-center reveal">Comprehensive Care Under One Roof</h2>
+            <p class="text-sm sm:text-base text-slate-600 text-center mb-10 sm:mb-12 reveal delay-100">Click any department below to view our specialized doctors.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 reveal delay-200">
+                <!-- Facility Cards linked to Filter -->
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('gp')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="stethoscope"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">General Practice</h4>
+                </div>
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('orthopedics')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="bone"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Orthopedics</h4>
+                </div>
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('pediatrics')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="baby"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Pediatrics</h4>
+                </div>
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('gynecology')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="heart-pulse"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Gynecology</h4>
+                </div>
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('ent')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="ear"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">ENT</h4>
+                </div>
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('physiotherapy')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="activity"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Physiotherapy</h4>
+                </div>
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('dentistry')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="smile"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Dentistry</h4>
+                </div>
+                <div class="bg-emerald-50 p-4 sm:p-6 rounded-2xl border border-emerald-200 hover:border-emerald-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('homeopathy')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="leaf"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Homeopathy</h4>
+                </div>
+                <div class="bg-emerald-50 p-4 sm:p-6 rounded-2xl border border-emerald-200 hover:border-emerald-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('ayurvedic')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="flower-2"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Ayurvedic</h4>
+                </div>
+                <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-100 hover:border-teal-400 hover:shadow-lg transition-all group cursor-pointer text-center" onclick="filterAndScroll('ophthalmology')">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"><i data-lucide="eye"></i></div>
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Ophthalmology</h4>
+                </div>
+                
+                <!-- Advanced Diagnostics Row -->
+                <div class="col-span-2 md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mt-2 sm:mt-4 reveal delay-300">
+                    <div class="bg-slate-900 p-4 sm:p-6 rounded-2xl text-center group cursor-pointer border border-slate-700 hover:border-teal-500 transition-colors" onclick="openModal('Lab Services')">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-slate-800 text-teal-400 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3 group-hover:scale-110 transition-transform"><i data-lucide="microscope"></i></div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Full Laboratory</h4>
+                        <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Book Fast Results</p>
+                    </div>
+                    <div class="bg-slate-900 p-4 sm:p-6 rounded-2xl text-center group cursor-pointer border border-slate-700 hover:border-teal-500 transition-colors" onclick="filterAndScroll('radiology')">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-slate-800 text-teal-400 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3 group-hover:scale-110 transition-transform"><i data-lucide="scan"></i></div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Digital X-Ray</h4>
+                        <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Meet our Radiologist</p>
+                    </div>
+                    <div class="bg-slate-900 p-4 sm:p-6 rounded-2xl text-center group cursor-pointer border border-slate-700 hover:border-teal-500 transition-colors sm:col-span-2 md:col-span-1" onclick="filterAndScroll('radiology')">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-slate-800 text-teal-400 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3 group-hover:scale-110 transition-transform"><i data-lucide="waves"></i></div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Ultrasound</h4>
+                        <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Meet our Radiologist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Removed 'reveal delay-100' from filter container and grid wrapper for immediate rendering -->
+    <section id="doctors" class="py-16 sm:py-24 bg-slate-50 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 sm:mb-4">Our Medical Experts</h2>
+                <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">Hover over any doctor to read their profile and book a visit.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-2 mb-10 sm:mb-12" id="filterContainer">
+                <button class="filter-btn active px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-teal-600 text-white shadow-md text-xs sm:text-sm" data-filter="all">All</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="gp">GP</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="dentistry">Dentist</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="ent">ENT</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="orthopedics">Ortho</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="gynecology">Gynec</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="ophthalmology">Ophthal</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="pediatrics">Pediatrics</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="radiology">Radiology</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="ayurvedic">Ayurveda</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="homeopathy">Homeo</button>
+                <button class="filter-btn px-4 sm:px-5 py-2 rounded-full font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 text-xs sm:text-sm" data-filter="physiotherapy">Physio</button>
+            </div>
+
+            <!-- Removed wrapper reveal classes here so cards load immediately upon scrolling down -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8" id="doctorGrid">
+                
+                <!-- Dr. Aju -->
+                <div class="doc-card gp flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-teal-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Dr. Aju" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/14b8a6/ffffff?text=Dr.+Aju';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Aju</h3>
+                                <p class="text-teal-300 font-medium text-sm">General Practice</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Aju</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">General Practice</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Dedicated GP with extensive experience in family medicine, rapid diagnostics, and preventative care.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MBBS, MD</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 15+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Aju - GP')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Ansu -->
+                <div class="doc-card gp flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-teal-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="Dr. Ansu" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/14b8a6/ffffff?text=Dr.+Ansu';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Ansu</h3>
+                                <p class="text-teal-300 font-medium text-sm">General Practice</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Ansu</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">General Practice</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Expert in primary care, chronic disease management, and community wellness education.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MBBS</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 10+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Ansu - GP')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Nazree -->
+                <div class="doc-card gp flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-teal-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="Dr. Nazree" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/14b8a6/ffffff?text=Dr.+Nazree';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Nazree</h3>
+                                <p class="text-teal-300 font-medium text-sm">General Practice</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Nazree</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">General Practice</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Compassionate medical professional specializing in urgent walk-in care and patient comfort.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> Egypt</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MBBS</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 8+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Nazree - GP')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Dilshad -->
+                <div class="doc-card gp flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-teal-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="Dr. Dilshad" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/14b8a6/ffffff?text=Dr.+Dilshad';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Dilshad</h3>
+                                <p class="text-teal-300 font-medium text-sm">General Practice</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Dilshad</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">General Practice</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Highly skilled in general diagnostics, immunizations, and long-term family health planning.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> Pakistan</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MBBS, MRCGP</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 12+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Dilshad - GP')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Hessa -->
+                <div class="doc-card gp flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-teal-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1594824432258-2da8c880153f?auto=format&fit=crop&w=500&q=80" alt="Dr. Hessa" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/14b8a6/ffffff?text=Dr.+Hessa';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Hessa</h3>
+                                <p class="text-teal-300 font-medium text-sm">General Practice</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Hessa</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">General Practice</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Dedicated to providing holistic, patient-centered healthcare to individuals of all ages.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> UAE</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MBBS</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 5+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Hessa - GP')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Aftab -->
+                <div class="doc-card gp flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-teal-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Dr. Aftab" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/14b8a6/ffffff?text=Dr.+Aftab';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Aftab</h3>
+                                <p class="text-teal-300 font-medium text-sm">General Practice</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Aftab</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">General Practice</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Experienced physician focusing on adult medicine, timely immunizations, and chronic care.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> UK</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MBBS, MRCP</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 14+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Aftab - GP')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Suprethe -->
+                <div class="doc-card specialist orthopedics flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="Dr. Suprethe" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Suprethe';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Suprethe</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Orthopedics</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Suprethe</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Orthopedics</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Specialist in bone and joint health, sports injuries, and complex mobility restoration.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MS Orthopedics</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 18+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Suprethe - Ortho')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Georgekutty -->
+                <div class="doc-card specialist ent flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="Dr. Georgekutty" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Georgekutty';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Georgekutty</h3>
+                                <p class="text-emerald-300 font-medium text-sm">ENT</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Georgekutty</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">ENT Specialist</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Expert diagnosis of ear infections, sinus issues, and complex throat disorders.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MS ENT</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 20+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Georgekutty - ENT')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Jamal -->
+                <div class="doc-card specialist pediatrics flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Dr. Jamal" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Jamal';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Jamal</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Pediatrics</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Jamal</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Pediatrician</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Gentle and caring pediatrician focused on infant development and childhood illnesses.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> Egypt</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MD Pediatrics</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 15+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Jamal - Pediatrics')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Sreeja -->
+                <div class="doc-card specialist gynecology flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="Dr. Sreeja" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Sreeja';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Sreeja</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Gynecology</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Sreeja</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Gynecologist</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Highly specialized in women's health, maternity care, and family planning.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MD, DGO</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 16+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Sreeja - Gynecology')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Tudymol -->
+                <div class="doc-card specialist ophthalmology flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1594824432258-2da8c880153f?auto=format&fit=crop&w=500&q=80" alt="Dr. Tudymol" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Tudymol';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Tudymol</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Ophthalmology</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Tudymol</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Ophthalmologist</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Expert in maintaining eye health, vision correction, and comprehensive exams.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> Philippines</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MD Ophthalmology</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 11+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Tudymol - Ophthalmology')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Ahmed -->
+                <div class="doc-card specialist dentistry flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="Dr. Ahmed" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Ahmed';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Ahmed</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Dentistry</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Ahmed</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Dentist</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Providing advanced dental care from deep cleanings to complex cosmetic procedures.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> Syria</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> BDS, MDS</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 9+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Ahmed - Dentistry')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Samsudheen -->
+                <div class="doc-card specialist radiology ultrasound flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="Dr. Samsudheen" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Samsudheen';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Samsudheen</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Radiology</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Samsudheen</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Radiologist</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Expert in rapid diagnostic imaging, detailed X-Rays, and highly precise Ultrasounds.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> MD Radiology</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 12+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Samsudheen - Radiology')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Vimal -->
+                <div class="doc-card specialist ayurvedic flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Dr. Vimal" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Vimal';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Vimal</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Ayurvedic</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Vimal</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Ayurvedic Doctor</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Holistic practitioner focusing on natural healing techniques and chronic pain management.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> BAMS</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 10+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Vimal - Ayurvedic')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Samuel -->
+                <div class="doc-card specialist homeopathy flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="Dr. Samuel" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Samuel';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Samuel</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Homeopathy</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Samuel</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Homeopath</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Experienced Homeopath offering natural, gentle remedies for allergies and chronic conditions.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> UK</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> BHMS</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 15+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Samuel - Homeopathy')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Rahul (Physiotherapy) -->
+                <div class="doc-card specialist physiotherapy flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front relative bg-emerald-50 rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="Dr. Rahul" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/0f766e/ffffff?text=Dr.+Rahul';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-left text-white">
+                                <h3 class="text-xl font-bold">Dr. Rahul</h3>
+                                <p class="text-emerald-300 font-medium text-sm">Physiotherapy</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Dr. Rahul</h3>
+                            <p class="text-teal-600 font-bold text-xs mb-3">Physiotherapist</p>
+                            <p class="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-4">Expert in sports injuries, post-op rehabilitation, and chronic pain relief techniques.</p>
+                            <div class="bg-slate-50 rounded-xl p-3 w-full text-left space-y-2 mb-4 border border-slate-100 mt-auto">
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> India</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> BPT, MPT</div>
+                                <div class="flex items-center text-slate-700 text-xs font-medium"><i data-lucide="award" class="w-3.5 h-3.5 mr-2 text-teal-500"></i> 10+ Yrs Exp.</div>
+                            </div>
+                            <button onclick="openModal('Dr. Rahul - Physiotherapy')" class="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold py-2.5 rounded-xl transition-colors shadow-md mt-auto">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Timetable Dropdown Search -->
+    <section id="timetable" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 sm:mb-4">Doctor Schedule</h2>
+                <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">Select a department to view specific doctor availability across the week.</p>
+            </div>
+
+            <!-- Dropdown Filter -->
+            <div class="relative w-full max-w-2xl mx-auto mb-10 sm:mb-12">
+                <select id="scheduleSelect" onchange="filterScheduleDropdown()" aria-label="Filter Schedule" class="w-full appearance-none bg-slate-50 border-2 border-slate-200 text-slate-800 font-bold rounded-2xl px-5 sm:px-6 py-3 sm:py-4 text-sm sm:text-base focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition-all cursor-pointer shadow-sm">
+                    <option value="all">View All Departments</option>
+                    <option value="general practice">General Practice</option>
+                    <option value="orthopedics">Orthopedics</option>
+                    <option value="ent">ENT</option>
+                    <option value="pediatrics">Pediatrics</option>
+                    <option value="gynecology">Gynecology</option>
+                    <option value="ophthalmology">Ophthalmology</option>
+                    <option value="dentistry">Dentistry</option>
+                    <option value="radiology">Radiology</option>
+                    <option value="ayurvedic">Ayurvedic</option>
+                    <option value="homeopathy">Homeopathy</option>
+                </select>
+                <i data-lucide="chevron-down" class="absolute right-5 sm:right-6 top-1/2 transform -translate-y-1/2 text-teal-600 pointer-events-none w-5 h-5"></i>
+            </div>
+
+            <!-- Schedule Cards Container -->
+            <div class="space-y-6" id="scheduleCardsContainer">
+                
+                <!-- GP Cards -->
+                <div class="schedule-card bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="general practice dr. aju">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Aju</h3>
+                            <p class="text-teal-600 font-bold text-sm">General Practice</p>
+                        </div>
+                        <button onclick="openModal('Dr. Aju')" class="bg-teal-100 hover:bg-teal-600 text-teal-700 hover:text-white px-5 py-2 rounded-full font-bold transition-colors text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <!-- 7 Day Responsive Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span>
+                            <span class="font-bold text-slate-800">10am-1pm</span><span class="text-slate-600 mt-0.5">6pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span>
+                            <span class="font-bold text-slate-800">9am-1pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span>
+                            <span class="font-bold text-slate-800">10am-1pm</span><span class="text-slate-600 mt-0.5">6pm-11pm</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]">
+                            <span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Thursday</span>
+                            <span class="font-black text-rose-600 text-base">OFF</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span>
+                            <span class="font-bold text-slate-800">2pm - 10pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span>
+                            <span class="font-bold text-slate-800">1pm - 9pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Sunday</span>
+                            <span class="font-bold text-slate-800">8am - 4pm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="general practice dr. ansu">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Ansu</h3>
+                            <p class="text-teal-600 font-bold text-sm">General Practice</p>
+                        </div>
+                        <button onclick="openModal('Dr. Ansu')" class="bg-teal-100 hover:bg-teal-600 text-teal-700 hover:text-white px-5 py-2 rounded-full font-bold transition-colors text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                        <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]">
+                            <span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Monday</span>
+                            <span class="font-black text-rose-600 text-base">OFF</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span>
+                            <span class="font-bold text-slate-800">8am-12pm</span><span class="text-slate-600 mt-0.5">6pm-10pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span>
+                            <span class="font-bold text-slate-800">9am-1pm</span><span class="text-slate-600 mt-0.5">6pm-10pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span>
+                            <span class="font-bold text-slate-800">9am-1pm</span><span class="text-slate-600 mt-0.5">4pm-8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span>
+                            <span class="font-bold text-slate-800">9am-1pm</span><span class="text-slate-600 mt-0.5">6pm-10pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span>
+                            <span class="font-bold text-slate-800">9am-1pm</span><span class="text-slate-600 mt-0.5">4pm-8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Sunday</span>
+                            <span class="font-bold text-slate-800">9am-1pm</span><span class="text-slate-600 mt-0.5">6pm-10pm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="general practice dr. nazreen">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Nazreen</h3>
+                            <p class="text-teal-600 font-bold text-sm">General Practice</p>
+                        </div>
+                        <button onclick="openModal('Dr. Nazreen')" class="bg-teal-100 hover:bg-teal-600 text-teal-700 hover:text-white px-5 py-2 rounded-full font-bold transition-colors text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span>
+                            <span class="font-bold text-slate-800">9am-1pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span>
+                            <span class="font-bold text-slate-800">11am - 7pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span>
+                            <span class="font-bold text-slate-800">8am-12pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span>
+                            <span class="font-bold text-slate-800">12pm - 8pm</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]">
+                            <span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Friday</span>
+                            <span class="font-black text-rose-600 text-base">OFF</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span>
+                            <span class="font-bold text-slate-800">8am-12pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Sunday</span>
+                            <span class="font-bold text-slate-800">10am-2pm</span><span class="text-slate-600 mt-0.5">6pm-10pm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="general practice dr. dilshad">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Dilshad</h3>
+                            <p class="text-teal-600 font-bold text-sm">General Practice</p>
+                        </div>
+                        <button onclick="openModal('Dr. Dilshad')" class="bg-teal-100 hover:bg-teal-600 text-teal-700 hover:text-white px-5 py-2 rounded-full font-bold transition-colors text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span>
+                            <span class="font-bold text-slate-800">8am - 4pm</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]">
+                            <span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Tuesday</span>
+                            <span class="font-black text-rose-600 text-base">OFF</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span>
+                            <span class="font-bold text-slate-800">12pm - 8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span>
+                            <span class="font-bold text-slate-800">8am-12pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span>
+                            <span class="font-bold text-slate-800">8am-12pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span>
+                            <span class="font-bold text-slate-800">10am-2pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Sunday</span>
+                            <span class="font-bold text-slate-800">12pm - 8pm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="general practice dr. hessa">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Hessa</h3>
+                            <p class="text-teal-600 font-bold text-sm">General Practice</p>
+                        </div>
+                        <button onclick="openModal('Dr. Hessa')" class="bg-teal-100 hover:bg-teal-600 text-teal-700 hover:text-white px-5 py-2 rounded-full font-bold transition-colors text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span>
+                            <span class="font-bold text-slate-800">12pm - 8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span>
+                            <span class="font-bold text-slate-800">3pm - 11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span>
+                            <span class="font-bold text-slate-800">11am - 7pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span>
+                            <span class="font-bold text-slate-800">10am-2pm</span><span class="text-slate-600 mt-0.5">7pm-11pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span>
+                            <span class="font-bold text-slate-800">11am - 7pm</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]">
+                            <span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Saturday</span>
+                            <span class="font-black text-rose-600 text-base">OFF</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Sunday</span>
+                            <span class="font-bold text-slate-800">3pm - 11pm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialist Standard 7-Day Template -->
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="orthopedics dr. suprethe">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Suprethe</h3>
+                            <p class="text-teal-600 font-bold text-sm">Orthopedics</p>
+                        </div>
+                        <button onclick="openModal('Dr. Suprethe')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span>
+                            <span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span>
+                            <span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span>
+                            <span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span>
+                            <span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span>
+                            <span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]">
+                            <span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span>
+                            <span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]">
+                            <span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span>
+                            <span class="font-black text-rose-600 text-base">OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="ent dr. georgekutty">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Georgekutty</h3>
+                            <p class="text-teal-600 font-bold text-sm">ENT</p>
+                        </div>
+                        <button onclick="openModal('Dr. Georgekutty')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="pediatrics dr. jamal">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Jamal</h3>
+                            <p class="text-teal-600 font-bold text-sm">Pediatrics</p>
+                        </div>
+                        <button onclick="openModal('Dr. Jamal')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="gynecology dr. sreeja">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Sreeja</h3>
+                            <p class="text-teal-600 font-bold text-sm">Gynecology</p>
+                        </div>
+                        <button onclick="openModal('Dr. Sreeja')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="ophthalmology dr. tudymol">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Tudymol</h3>
+                            <p class="text-teal-600 font-bold text-sm">Ophthalmology</p>
+                        </div>
+                        <button onclick="openModal('Dr. Tudymol')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="dentistry dr. ahmed">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Ahmed</h3>
+                            <p class="text-teal-600 font-bold text-sm">Dentistry</p>
+                        </div>
+                        <button onclick="openModal('Dr. Ahmed')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="radiology dr. samsudheen">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Samsudheen</h3>
+                            <p class="text-teal-600 font-bold text-sm">Radiology</p>
+                        </div>
+                        <button onclick="openModal('Dr. Samsudheen')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="ayurvedic dr. vimal">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Vimal</h3>
+                            <p class="text-teal-600 font-bold text-sm">Ayurvedic</p>
+                        </div>
+                        <button onclick="openModal('Dr. Vimal')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+                <div class="schedule-card bg-emerald-50 border border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow" data-doctor="homeopathy dr. samuel">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. Samuel</h3>
+                            <p class="text-teal-600 font-bold text-sm">Homeopathy</p>
+                        </div>
+                        <button onclick="openModal('Dr. Samuel')" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-full font-bold transition-colors shadow-md text-sm w-full md:w-auto">Book Slot</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Monday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Tuesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Wednesday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Thursday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Friday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm text-center flex flex-col justify-center min-h-[70px]"><span class="block text-slate-400 font-bold text-[10px] uppercase mb-1">Saturday</span><span class="font-bold text-slate-800">9am-12pm</span><span class="text-slate-600 mt-0.5">5pm-8pm</span></div>
+                         <div class="bg-rose-50 border border-rose-100 p-3 rounded-xl shadow-sm text-center flex flex-col items-center justify-center min-h-[70px]"><span class="block text-rose-400 font-bold text-[10px] uppercase mb-1">Sunday</span><span class="font-black text-rose-600 text-base">OFF</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="insurance" class="py-12 sm:py-16 bg-slate-900 overflow-hidden border-t-4 border-teal-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8">
+            <h2 class="text-2xl font-bold text-white text-center">Accepted Insurance Networks</h2>
+        </div>
+        
+        <!-- Infinite Scrolling Logos - Flexbox Method -->
+        <div class="flex overflow-hidden bg-white py-6 shadow-inner w-full">
+            <div class="flex whitespace-nowrap animate-marquee shrink-0 items-center gap-8 sm:gap-12 px-4 sm:px-6">
+                <!-- Replace 'src' with actual logo URLs when available -->
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/1e3a8a?text=NEXTCARE" alt="Nextcare Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/059669?text=DAMAN" alt="Daman Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/f97316?text=SUKOON" alt="Sukoon Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/1e293b?text=GIG+GULF" alt="GIG Gulf Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/0284c7?text=INAYA" alt="Inaya Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/4338ca?text=GLOBEMED" alt="Globemed Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/10b981?text=NAS" alt="NAS Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="flex whitespace-nowrap animate-marquee shrink-0 items-center gap-8 sm:gap-12 px-4 sm:px-6">
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/1e3a8a?text=NEXTCARE" alt="Nextcare Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/059669?text=DAMAN" alt="Daman Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/f97316?text=SUKOON" alt="Sukoon Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/1e293b?text=GIG+GULF" alt="GIG Gulf Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/0284c7?text=INAYA" alt="Inaya Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/4338ca?text=GLOBEMED" alt="Globemed Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+                <div class="w-32 sm:w-40 h-12 sm:h-16 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                    <img src="https://placehold.co/300x120/ffffff/10b981?text=NAS" alt="NAS Logo" class="max-w-full max-h-full object-contain rounded-lg shadow-sm border border-slate-100">
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-xl mx-auto px-4 mt-10 sm:mt-12 text-center">
+            <h3 class="text-base sm:text-lg text-slate-300 mb-3 sm:mb-4">Check your coverage instantly</h3>
+            <div class="relative">
+                <input type="text" id="insuranceInput" onkeyup="checkInsurance()" placeholder="e.g. Sukoon, Daman..." class="w-full bg-slate-800 border-2 border-slate-700 text-white rounded-xl px-5 sm:px-6 py-3 sm:py-4 focus:outline-none focus:border-teal-500 transition-colors text-sm sm:text-base">
+                <div id="insuranceResult" class="absolute w-full mt-2 text-left transition-all z-20"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-slate-50 overflow-hidden">
+        <h2 class="text-center text-3xl sm:text-4xl font-extrabold text-slate-900 mb-8 sm:mb-12">What Our Patients Say</h2>
+        <div class="relative w-full flex overflow-x-hidden group">
+            <div class="animate-marquee-slow whitespace-nowrap flex items-center gap-4 sm:gap-6 px-4 group-hover:[animation-play-state:paused]">
+                <!-- Review 1 -->
+                <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal transform hover:-translate-y-2 transition-transform cursor-default">
+                    <div class="flex gap-1 text-amber-400 mb-3"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4">"Very clean clinic and Dr. Aju was extremely helpful and patient. Blood test results came back the same day!"</p>
+                    <p class="font-bold text-slate-900 text-xs sm:text-sm">- Sarah M.</p>
+                </div>
+                <!-- Review 2 -->
+                <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal transform hover:-translate-y-2 transition-transform cursor-default">
+                    <div class="flex gap-1 text-amber-400 mb-3"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4">"The physiotherapy department is amazing. Recovered from my back pain within 3 sessions. Highly recommend."</p>
+                    <p class="font-bold text-slate-900 text-xs sm:text-sm">- Ahmed K.</p>
+                </div>
+                <!-- Review 3 -->
+                <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal transform hover:-translate-y-2 transition-transform cursor-default">
+                    <div class="flex gap-1 text-amber-400 mb-3"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4">"Reception staff is very fast. They checked my Sukoon insurance approval in 5 minutes. Best clinic in Ajman."</p>
+                    <p class="font-bold text-slate-900 text-xs sm:text-sm">- Fatima R.</p>
+                </div>
+                 <!-- Review 4 -->
+                 <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal transform hover:-translate-y-2 transition-transform cursor-default">
+                    <div class="flex gap-1 text-amber-400 mb-3"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4">"I took the Sunday 149 AED package. Incredible value and professional staff taking the blood."</p>
+                    <p class="font-bold text-slate-900 text-xs sm:text-sm">- John D.</p>
+                </div>
+            </div>
+            <!-- Duplicate Marquee for Loop -->
+            <div class="animate-marquee-slow whitespace-nowrap flex items-center gap-4 sm:gap-6 px-4 absolute top-0 group-hover:[animation-play-state:paused]" style="left: 100%;">
+                 <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal"><p class="text-slate-600 text-xs sm:text-sm mb-4">"Very clean clinic and Dr. Aju was extremely helpful."</p><p class="font-bold text-slate-900 text-xs sm:text-sm">- Sarah M.</p></div>
+                 <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal"><p class="text-slate-600 text-xs sm:text-sm mb-4">"The physiotherapy department is amazing."</p><p class="font-bold text-slate-900 text-xs sm:text-sm">- Ahmed K.</p></div>
+                 <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal"><p class="text-slate-600 text-xs sm:text-sm mb-4">"Checked my Sukoon insurance approval in 5 mins."</p><p class="font-bold text-slate-900 text-xs sm:text-sm">- Fatima R.</p></div>
+                 <div class="w-72 sm:w-80 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 whitespace-normal"><p class="text-slate-600 text-xs sm:text-sm mb-4">"Incredible value on the Sunday package."</p><p class="font-bold text-slate-900 text-xs sm:text-sm">- John D.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-white max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-center mb-8 sm:mb-10 text-slate-900">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <button class="faq-btn w-full text-left px-5 sm:px-6 py-4 font-bold text-slate-800 bg-slate-50 hover:bg-teal-50 flex justify-between items-center transition-colors text-sm sm:text-base">
+                    What are your opening hours?
+                    <i data-lucide="chevron-down" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-600 transition-transform duration-300 shrink-0 ml-2"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-white">
+                    <p class="px-5 sm:px-6 py-4 text-slate-600 text-sm sm:text-base">We are open 7 days a week, from 8:00 AM to 10:00 PM. Specialist timings vary, please check our schedule section.</p>
+                </div>
+            </div>
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <button class="faq-btn w-full text-left px-5 sm:px-6 py-4 font-bold text-slate-800 bg-slate-50 hover:bg-teal-50 flex justify-between items-center transition-colors text-sm sm:text-base">
+                    Do I need an appointment for blood tests?
+                    <i data-lucide="chevron-down" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-600 transition-transform duration-300 shrink-0 ml-2"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-white">
+                    <p class="px-5 sm:px-6 py-4 text-slate-600 text-sm sm:text-base">Walk-ins are welcome for all laboratory tests and X-rays! Fasting may be required for specific tests like Lipid Profiles.</p>
+                </div>
+            </div>
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <button class="faq-btn w-full text-left px-5 sm:px-6 py-4 font-bold text-slate-800 bg-slate-50 hover:bg-teal-50 flex justify-between items-center transition-colors text-sm sm:text-base">
+                    Do you accept my insurance?
+                    <i data-lucide="chevron-down" class="w-4 h-4 sm:w-5 sm:h-5 text-teal-600 transition-transform duration-300 shrink-0 ml-2"></i>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-white">
+                    <p class="px-5 sm:px-6 py-4 text-slate-600 text-sm sm:text-base">We accept most major networks including Daman, Sukoon, Nextcare, and NAS. Please use our Insurance Checker tool above or WhatsApp your card to us to confirm your specific plan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Feedback -->
+    <section class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3 sm:mb-4">We Value Your Feedback</h2>
+            <p class="text-sm sm:text-base text-slate-600 mb-8">Your experience matters to us. Please share your thoughts to help us improve.</p>
+            
+            <form onsubmit="submitFeedback(event)" class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border border-slate-100 text-left space-y-6 sm:space-y-8">
+                <!-- Row 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-700">Full Name</label>
+                        <input type="text" id="feedbackName" placeholder="Your Name" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-sm focus:ring-2 focus:ring-teal-500 focus:bg-white outline-none transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-700">Department / Doctor Visited</label>
+                        <input type="text" id="feedbackDept" placeholder="e.g. Dr. Aju or General Practice" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-sm focus:ring-2 focus:ring-teal-500 focus:bg-white outline-none transition-all">
+                    </div>
+                </div>
+                
+                <!-- Row 2: Rating & Message -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-700">How would you rate your visit?</label>
+                    <div class="flex items-center gap-2 sm:gap-3 bg-slate-50 border border-slate-200 p-3 sm:p-4 rounded-2xl w-max" id="starRating">
+                        <i data-lucide="star" class="w-6 h-6 sm:w-8 sm:h-8 text-slate-300 cursor-pointer hover:text-amber-400 hover:scale-110 transition-all" onclick="setRating(1)"></i>
+                        <i data-lucide="star" class="w-6 h-6 sm:w-8 sm:h-8 text-slate-300 cursor-pointer hover:text-amber-400 hover:scale-110 transition-all" onclick="setRating(2)"></i>
+                        <i data-lucide="star" class="w-6 h-6 sm:w-8 sm:h-8 text-slate-300 cursor-pointer hover:text-amber-400 hover:scale-110 transition-all" onclick="setRating(3)"></i>
+                        <i data-lucide="star" class="w-6 h-6 sm:w-8 sm:h-8 text-slate-300 cursor-pointer hover:text-amber-400 hover:scale-110 transition-all" onclick="setRating(4)"></i>
+                        <i data-lucide="star" class="w-6 h-6 sm:w-8 sm:h-8 text-slate-300 cursor-pointer hover:text-amber-400 hover:scale-110 transition-all" onclick="setRating(5)"></i>
+                    </div>
+                    <input type="hidden" id="feedbackRatingValue" value="0">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700">Your Feedback</label>
+                    <textarea id="feedbackMessage" rows="4" placeholder="Tell us what you liked or how we can improve..." required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-sm focus:ring-2 focus:ring-teal-500 focus:bg-white outline-none transition-all resize-none"></textarea>
+                </div>
+                
+                <div class="pt-2 sm:pt-4 text-center">
+                    <button type="submit" class="w-full md:w-auto min-w-[250px] bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-teal-700 hover:to-emerald-600 text-white font-extrabold px-8 sm:px-10 py-4 rounded-2xl transition-all shadow-lg hover:shadow-teal-500/30 hover:-translate-y-1">
+                        Submit Feedback
+                    </button>
+                </div>
+            </form>
+            
+            <div id="feedbackSuccess" class="hidden mt-8 bg-emerald-50 border-2 border-emerald-200 text-emerald-800 p-6 rounded-2xl font-bold flex flex-col items-center justify-center gap-3 shadow-sm">
+                <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center"><i data-lucide="check" class="w-6 h-6 text-emerald-600"></i></div>
+                Thank you for your valuable feedback!
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Location Map -->
+    <section id="location" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 sm:mb-4">Visit Our Clinic</h2>
+                <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">Conveniently located in the heart of Ajman. Easy access and dedicated parking available for all our patients.</p>
+            </div>
+            
+            <div class="bg-slate-50 rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-100 flex flex-col lg:flex-row gap-6 sm:gap-8 items-center">
+                <!-- Map Embed -->
+                <div class="w-full lg:w-2/3 h-64 sm:h-80 md:h-[450px] rounded-2xl overflow-hidden shadow-md border border-slate-200 relative group">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Metro+Medical+Centre,+Al+Nuaimiyah,+Ajman&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="grayscale-[20%] contrast-[1.05] group-hover:grayscale-0 transition-all duration-500">
+                    </iframe>
+                </div>
+                
+                <!-- Location Details -->
+                <div class="w-full lg:w-1/3 space-y-6 sm:space-y-8 px-2 lg:px-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 shadow-inner">
+                            <i data-lucide="map-pin" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Address</h4>
+                            <p class="text-slate-600 mt-1 text-xs sm:text-sm leading-relaxed">Metro Medical Centre<br>Al Nuaimiyah, Near Nuaimiyah Tower<br>9FQ5+GRC - Al Nuaimia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 shadow-inner">
+                            <i data-lucide="clock" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Opening Hours</h4>
+                            <p class="text-slate-600 mt-1 text-xs sm:text-sm leading-relaxed">Monday - Sunday<br>8:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 shadow-inner">
+                            <i data-lucide="share-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base sm:text-lg">Connect With Us</h4>
+                            <div class="flex gap-3 sm:gap-4 mt-2">
+                                <a href="#" aria-label="Facebook" rel="noopener noreferrer" class="w-8 h-8 sm:w-10 sm:h-10 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center hover:bg-teal-600 hover:text-white transition-all shadow-sm"><i data-lucide="facebook" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                                <a href="#" aria-label="Instagram" rel="noopener noreferrer" class="w-8 h-8 sm:w-10 sm:h-10 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all shadow-sm"><i data-lucide="instagram" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                                <a href="https://wa.me/97167469694" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" class="w-8 h-8 sm:w-10 sm:h-10 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center hover:bg-green-500 hover:text-white transition-all shadow-sm"><i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                                <a href="mailto:info@metromedical.ae" aria-label="Email" class="w-8 h-8 sm:w-10 sm:h-10 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center hover:bg-blue-500 hover:text-white transition-all shadow-sm"><i data-lucide="mail" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://maps.google.com/?q=Metro+Medical+Centre,+Al+Nuaimiyah,+Ajman" target="_blank" rel="noopener noreferrer" class="mt-4 w-full bg-slate-900 hover:bg-teal-600 text-white font-extrabold py-3.5 sm:py-4 rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2 group hover:-translate-y-1 text-sm sm:text-base">
+                        Get Directions <i data-lucide="external-link" class="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-300 py-12 sm:py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 sm:gap-12">
+            
+            <div class="space-y-4 sm:space-y-6 col-span-1 sm:col-span-2">
+                <div class="flex items-center gap-2">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.WOVwsXBi5MJoaKFjKrbSMwHaHa?pid=Api&P=0&h=180" alt="Metro Medical Centre Logo" class="w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-xl bg-white p-1">
+                    <span class="font-bold text-xl sm:text-2xl text-white">Metro Medical Centre</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-400 max-w-sm">Premium, compassionate, and comprehensive healthcare services in the heart of Ajman, UAE.</p>
+                
+                <div class="flex gap-3 sm:gap-4 pt-2 sm:pt-4">
+                    <a href="#" aria-label="Facebook" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-teal-600 hover:text-white transition-all"><i data-lucide="facebook" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                    <a href="#" aria-label="Instagram" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all"><i data-lucide="instagram" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                    <a href="https://wa.me/97167469694" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-green-500 hover:text-white transition-all"><i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                    <a href="mailto:info@metromedical.ae" aria-label="Email" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-500 hover:text-white transition-all"><i data-lucide="mail" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                </div>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6">
+                <h3 class="text-lg sm:text-xl font-bold text-white">Contact Info</h3>
+                <div class="space-y-3 sm:space-y-4 text-sm sm:text-base">
+                    <!-- Added rel="noopener noreferrer" for security -->
+                    <a href="#location" class="flex items-start gap-3 hover:text-teal-400 transition-colors">
+                        <i data-lucide="map-pin" class="text-teal-500 shrink-0 mt-0.5 sm:mt-1 w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span>Al Nuaimiyah, Near Nuaimiyah Tower<br>9FQ5+GRC - Ajman, UAE</span>
+                    </a>
+                    <a href="tel:+97167469694" class="flex items-center gap-3 hover:text-teal-400 transition-colors">
+                        <i data-lucide="phone" class="text-teal-500 shrink-0 w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span>+971 6 746 9694</span>
+                    </a>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="clock" class="text-teal-500 shrink-0 w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span>Daily: 8:00 AM - 10:00 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6">
+                <h3 class="text-lg sm:text-xl font-bold text-white">Quick Links</h3>
+                <ul class="space-y-2 sm:space-y-3 text-sm sm:text-base">
+                    <li><a href="#specialties" class="hover:text-teal-400 transition-colors">Departments</a></li>
+                    <li><a href="#timetable" class="hover:text-teal-400 transition-colors">Doctor Schedule</a></li>
+                    <li><a href="#insurance" class="hover:text-teal-400 transition-colors">Insurance Accepted</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition-colors">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative">
+            <div class="bg-teal-600 p-5 sm:p-6 flex justify-between items-center text-white">
+                <h3 class="text-xl sm:text-2xl font-bold flex items-center gap-2"><i data-lucide="calendar-check"></i> Book Visit</h3>
+                <button onclick="closeModal()" class="hover:bg-teal-700 p-2 rounded-full transition-colors"><i data-lucide="x"></i></button>
+            </div>
+            <form onsubmit="submitWhatsAppBooking(event)" class="p-6 sm:p-8 space-y-4 sm:space-y-5">
+                <div>
+                    <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">Service / Doctor</label>
+                    <input type="text" id="departmentInput" readonly class="w-full bg-slate-50 border border-slate-300 text-slate-600 font-medium rounded-xl px-4 py-3 outline-none cursor-not-allowed text-sm sm:text-base">
+                </div>
+                <div>
+                    <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">Patient Name</label>
+                    <input type="text" id="nameInput" placeholder="Enter full name" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all text-sm sm:text-base">
+                </div>
+                <div>
+                    <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">WhatsApp Number</label>
+                    <input type="tel" id="phoneInput" placeholder="+971 5X XXX XXXX" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all text-sm sm:text-base">
+                </div>
+                <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebd5c] text-white font-bold py-3.5 sm:py-4 rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-1 flex items-center justify-center gap-2 mt-4 text-sm sm:text-base">
+                    <i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i> Book via WhatsApp
+                </button>
+                <p class="text-[10px] sm:text-xs text-center text-slate-500 mt-2">You will be redirected to WhatsApp to confirm.</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Page Preloader Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('pageLoader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500); // Wait for fade transition to complete
+        });
+
+        // Mobile Menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Modal Logic
+        function openModal(prefillValue) {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (prefillValue) document.getElementById('departmentInput').value = prefillValue;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Basic Front-End Sanitization Function
+        function sanitizeInput(str) {
+            const temp = document.createElement('div');
+            temp.textContent = str;
+            return temp.innerHTML;
+        }
+
+        // WhatsApp Booking Logic
+        function submitWhatsAppBooking(event) {
+            event.preventDefault();
+            // Sanitize inputs before generating the message
+            const dept = sanitizeInput(document.getElementById('departmentInput').value);
+            const name = sanitizeInput(document.getElementById('nameInput').value);
+            const phone = sanitizeInput(document.getElementById('phoneInput').value);
+            
+            const message = `Hello Metro Medical Centre, my name is *${name}*. I would like to book an appointment for: *${dept}*. Please let me know the available slots. My number is ${phone}.`;
+            const whatsappUrl = `https://wa.me/97167469694?text=${encodeURIComponent(message)}`;
+            
+            // Safe window.open
+            const newWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            if (newWindow) newWindow.opener = null;
+
+            closeModal();
+        }
+
+        // Feedback Logic
+        function setRating(rating) {
+            document.getElementById('feedbackRatingValue').value = rating;
+            // Lucide converts <i> tags to <svg>, so we must query 'svg' instead of 'i'
+            const stars = document.getElementById('starRating').querySelectorAll('svg');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-slate-300');
+                    star.classList.add('text-amber-400', 'fill-current');
+                } else {
+                    star.classList.remove('text-amber-400', 'fill-current');
+                    star.classList.add('text-slate-300');
+                }
+            });
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            
+            // Sanitize all feedback inputs
+            const name = sanitizeInput(document.getElementById('feedbackName').value);
+            const dept = sanitizeInput(document.getElementById('feedbackDept').value);
+            const rating = sanitizeInput(document.getElementById('feedbackRatingValue').value);
+            const message = sanitizeInput(document.getElementById('feedbackMessage').value);
+
+            // In a real application, you would send this to a secure backend endpoint via fetch/axios
+            console.log("Sanitized Feedback Submitted:", { name, dept, rating, message });
+            
+            event.target.style.display = 'none';
+            document.getElementById('feedbackSuccess').classList.remove('hidden');
+        }
+
+        // Master Elements for Doctor filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const docCards = document.querySelectorAll('.doc-card');
+
+        // Top Filter Bar Logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Style Active Button
+                filterBtns.forEach(b => { b.classList.remove('bg-teal-600', 'text-white', 'shadow-md'); b.classList.add('bg-white', 'text-slate-600'); });
+                btn.classList.add('bg-teal-600', 'text-white', 'shadow-md');
+                btn.classList.remove('bg-white', 'text-slate-600');
+
+                const filter = btn.getAttribute('data-filter');
+                docCards.forEach(card => {
+                    if(filter === 'all' || card.classList.contains(filter)) { card.style.display = 'block'; } 
+                    else { card.style.display = 'none'; }
+                });
+            });
+        });
+
+        // Advanced Department to Doctor Scrolling Logic
+        function filterAndScroll(departmentClass) {
+            document.getElementById('doctors').scrollIntoView({ behavior: 'smooth' });
+            
+            filterBtns.forEach(b => { 
+                b.classList.remove('bg-teal-600', 'text-white', 'shadow-md'); 
+                b.classList.add('bg-white', 'text-slate-600'); 
+            });
+            
+            let doctorsFound = false;
+            docCards.forEach(card => {
+                if(card.classList.contains(departmentClass)) { 
+                    card.style.display = 'block'; 
+                    doctorsFound = true;
+                } else { 
+                    card.style.display = 'none'; 
+                }
+            });
+
+            if(!doctorsFound) {
+                 docCards.forEach(card => card.style.display = 'block');
+                 filterBtns[0].classList.add('bg-teal-600', 'text-white', 'shadow-md'); // Reset to 'All'
+                 openModal('Inquiry for ' + departmentClass.toUpperCase());
+            }
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('svg'); 
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    if(icon) icon.style.transform = "rotate(0deg)";
+                } else {
+                    document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = null);
+                    document.querySelectorAll('.faq-btn svg').forEach(i => i.style.transform = "rotate(0deg)");
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    if(icon) icon.style.transform = "rotate(180deg)";
+                }
+            });
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + "%";
+        });
+
+        // Dynamic Insurance Checker
+        let debounceTimer;
+        function checkInsurance() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                // Sanitize the input for the checker as well
+                const input = sanitizeInput(document.getElementById('insuranceInput').value.toLowerCase());
+                const resultDiv = document.getElementById('insuranceResult');
+                if (!input) { resultDiv.innerHTML = ''; return; }
+
+                const approved = ['nextcare', 'daman', 'sukoon', 'gig gulf', 'inaya', 'globemed', 'fmc', 'nas'];
+                
+                if (input.includes('nextcare')) {
+                    resultDiv.innerHTML = `<div class="bg-amber-100 p-4 rounded-xl shadow-lg border border-amber-300 mt-2"><p class="text-amber-800 font-bold flex items-center gap-2"><i data-lucide="alert-triangle" class="w-5 h-5"></i> Action Required</p><p class="text-sm text-amber-700 mt-1">Nextcare has multiple networks (GN, RN2, etc). Please WhatsApp us your card photo so we can verify 100% coverage.</p></div>`;
+                } else if (approved.some(ins => input.includes(ins))) {
+                    resultDiv.innerHTML = `<div class="bg-emerald-100 p-4 rounded-xl shadow-lg border border-emerald-300 mt-2"><p class="text-emerald-800 font-bold flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5"></i> Network Recognized</p><p class="text-sm text-emerald-700 mt-1">Great news! We accept ${input.toUpperCase()}. Subject to your specific policy terms.</p></div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="bg-slate-100 p-4 rounded-xl shadow-lg border border-slate-300 mt-2"><p class="text-slate-800 font-bold flex items-center gap-2"><i data-lucide="info" class="w-5 h-5"></i> Verification Needed</p><p class="text-sm text-slate-600 mt-1">We accept many plans. Please WhatsApp us your card to verify coverage.</p></div>`;
+                }
+                lucide.createIcons(); // re-init icons inside dynamic HTML
+            }, 300); // 300ms debounce
+        }
+
+        // New Dropdown Schedule Filter
+        function filterScheduleDropdown() {
+            const selectValue = document.getElementById('scheduleSelect').value.toLowerCase();
+            const cards = document.querySelectorAll('.schedule-card');
+            
+            cards.forEach(card => {
+                const docName = card.getAttribute('data-doctor').toLowerCase();
+                if(selectValue === 'all' || docName.includes(selectValue)) {
+                    card.style.display = 'block';
+                    card.style.animation = 'none';
+                    card.offsetHeight; /* trigger reflow */
+                    card.style.animation = null; 
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Number Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 40);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) { updateCount(); observer.disconnect(); }
+                });
+                observer.observe(counter);
+            });
+        };
+        document.addEventListener('DOMContentLoaded', animateCounters);
+
+        // Scroll Reveal Observer Logic
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // --- Chatbot Engine: Interactive Menu System ---
+        function toggleChatbot() {
+            const win = document.getElementById('chatbotWindow');
+            if (win.classList.contains('opacity-0')) {
+                win.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                win.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                win.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                win.classList.remove('opacity-100', 'translate-y-0');
+            }
+        }
+
+        // Complete Database for Chatbot Menus
+        const chatMenus = {
+            main: {
+                text: "Here is the Main Menu. What would you like to check?",
+                options: [
+                    { label: "🕒 General Clinic Timings", action: "timings" },
+                    { label: "👨‍⚕️ Doctors Timings", action: "depts" },
+                    { label: "🏥 Insurance Options", action: "insurance" }
+                ]
+            },
+            timings: {
+                text: "The Metro Medical Centre is open 7 days a week, from 8:00 AM to 10:00 PM.",
+                options: [{ label: "⬅️ Go Back to Main Menu", action: "main" }]
+            },
+            depts: {
+                text: "Which department are you looking for?",
+                options: [
+                    { label: "General Practice (GP)", action: "docs_gp" },
+                    { label: "Pediatrics", action: "docs_ped" },
+                    { label: "Gynecology", action: "docs_gyn" },
+                    { label: "Orthopedics", action: "docs_ortho" },
+                    { label: "⬅️ Go Back", action: "main" }
+                ]
+            },
+            docs_gp: {
+                text: "Please select a General Practitioner:",
+                options: [
+                    { label: "Dr. Aju", action: "doc_aju" },
+                    { label: "Dr. Ansu", action: "doc_ansu" },
+                    { label: "Dr. Nazreen", action: "doc_nazreen" },
+                    { label: "Dr. Dilshad", action: "doc_dilshad" },
+                    { label: "Dr. Hessa", action: "doc_hessa" },
+                    { label: "⬅️ Departments", action: "depts" },
+                    { label: "🏠 Main Menu", action: "main" }
+                ]
+            },
+            docs_ped: { text: "Select a Pediatrician:", options: [ { label: "Dr. Jamal", action: "doc_jamal" }, { label: "⬅️ Departments", action: "depts" } ] },
+            docs_gyn: { text: "Select a Gynecologist:", options: [ { label: "Dr. Sreeja", action: "doc_sreeja" }, { label: "⬅️ Departments", action: "depts" } ] },
+            docs_ortho: { text: "Select an Orthopedic:", options: [ { label: "Dr. Suprethe", action: "doc_suprethe" }, { label: "⬅️ Departments", action: "depts" } ] },
+            
+            // Doctor Timings Results
+            doc_aju: { text: "Dr. Aju's Schedule:\n• Mon: 10am-1pm & 6pm-11pm\n• Tue: 9am-1pm & 7pm-11pm\n• Wed: 10am-1pm & 6pm-11pm\n• Thu: OFF\n• Fri: 2pm-10pm\n• Sat: 1pm-9pm\n• Sun: 8am-4pm", options: [{ label: "⬅️ Back to GP Doctors", action: "docs_gp" }, { label: "🏠 Main Menu", action: "main" }] },
+            doc_ansu: { text: "Dr. Ansu's Schedule:\n• Mon: OFF\n• Tue: 8am-12pm & 6pm-10pm\n• Wed: 9am-1pm & 6pm-10pm\n• Thu: 9am-1pm & 4pm-8pm\n• Fri: 9am-1pm & 6pm-10pm\n• Sat: 9am-1pm & 4pm-8pm\n• Sun: 9am-1pm & 6pm-10pm", options: [{ label: "⬅️ Back to GP Doctors", action: "docs_gp" }, { label: "🏠 Main Menu", action: "main" }] },
+            doc_nazreen: { text: "Dr. Nazreen's Schedule:\n• Mon: 9am-1pm & 7pm-11pm\n• Tue: 11am-7pm\n• Wed: 8am-12pm & 7pm-11pm\n• Thu: 12pm-8pm\n• Fri: OFF\n• Sat: 8am-12pm & 7pm-11pm\n• Sun: 10am-2pm & 6pm-10pm", options: [{ label: "⬅️ Back to GP Doctors", action: "docs_gp" }, { label: "🏠 Main Menu", action: "main" }] },
+            doc_dilshad: { text: "Dr. Dilshad's Schedule:\n• Mon: 8am-4pm\n• Tue: OFF\n• Wed: 12pm-8pm\n• Thu: 8am-12pm & 7pm-11pm\n• Fri: 8am-12pm & 7pm-11pm\n• Sat: 10am-2pm & 7pm-11pm\n• Sun: 12pm-8pm", options: [{ label: "⬅️ Back to GP Doctors", action: "docs_gp" }, { label: "🏠 Main Menu", action: "main" }] },
+            doc_hessa: { text: "Dr. Hessa's Schedule:\n• Mon: 12pm-8pm\n• Tue: 3pm-11pm\n• Wed: 11am-7pm\n• Thu: 10am-2pm & 7pm-11pm\n• Fri: 11am-7pm\n• Sat: OFF\n• Sun: 3pm-11pm", options: [{ label: "⬅️ Back to GP Doctors", action: "docs_gp" }, { label: "🏠 Main Menu", action: "main" }] },
+            doc_jamal: { text: "Dr. Jamal's Schedule:\n• Mon-Sat: 9am-12pm & 5pm-8pm\n• Sun: OFF", options: [{ label: "⬅️ Back to Pediatrics", action: "docs_ped" }, { label: "🏠 Main Menu", action: "main" }] },
+            doc_sreeja: { text: "Dr. Sreeja's Schedule:\n• Mon-Sat: 9am-12pm & 5pm-8pm\n• Sun: OFF", options: [{ label: "⬅️ Back to Gynecology", action: "docs_gyn" }, { label: "🏠 Main Menu", action: "main" }] },
+            doc_suprethe: { text: "Dr. Suprethe's Schedule:\n• Mon-Sat: 9am-12pm & 5pm-8pm\n• Sun: OFF", options: [{ label: "⬅️ Back to Orthopedics", action: "docs_ortho" }, { label: "🏠 Main Menu", action: "main" }] },
+
+            // Insurance Menus
+            insurance: {
+                text: "Which insurance provider do you have?",
+                options: [
+                    { label: "Nextcare", action: "ins_nextcare" },
+                    { label: "Daman", action: "ins_daman" },
+                    { label: "Sukoon", action: "ins_sukoon" },
+                    { label: "Other Providers", action: "ins_other" },
+                    { label: "⬅️ Go Back", action: "main" }
+                ]
+            },
+            ins_nextcare: {
+                text: "Please select the specific Nextcare network printed on your card:",
+                options: [
+                    { label: "GN (General Network)", action: "ins_yes" },
+                    { label: "RN / RN2", action: "ins_yes" },
+                    { label: "RN3", action: "ins_rn3" },
+                    { label: "PCP", action: "ins_pcp" },
+                    { label: "⬅️ Back to Providers", action: "insurance" }
+                ]
+            },
+            // Insurance Results
+            ins_yes: { text: "✅ Yes, we fully accept this network! Please bring your Emirates ID and Insurance card to the reception.", options: [{ label: "⬅️ Check Another Insurance", action: "insurance" }, { label: "🏠 Main Menu", action: "main" }] },
+            ins_rn3: { text: "⚠️ Nextcare RN3 has limited coverage for certain specialized tests and radiology. However, basic GP consultation is usually covered. Please WhatsApp us your card to confirm full details.", options: [{ label: "⬅️ Check Another Network", action: "ins_nextcare" }] },
+            ins_pcp: { text: "⚠️ The PCP network requires you to be registered with us as your primary clinic. If Metro Medical Centre is your registered clinic on the app, it is fully covered!", options: [{ label: "⬅️ Check Another Network", action: "ins_nextcare" }] },
+            ins_daman: { text: "✅ We accept most Daman plans, including Basic and Comprehensive tiers.", options: [{ label: "⬅️ Check Another Provider", action: "insurance" }, { label: "🏠 Main Menu", action: "main" }] },
+            ins_sukoon: { text: "✅ We accept Sukoon networks. Pre-approval processes for tests are usually very fast with them!", options: [{ label: "⬅️ Check Another Provider", action: "insurance" }, { label: "🏠 Main Menu", action: "main" }] },
+            ins_other: { text: "We accept many other insurances like NAS, GIG Gulf, Globemed, and Inaya. To be 100% sure, please use the WhatsApp button to send a picture of your card for instant verification.", options: [{ label: "⬅️ Go Back", action: "insurance" }, { label: "🏠 Main Menu", action: "main" }] }
+        };
+
+        function addChatMessage(message, isUser = false) {
+            const chatMessages = document.getElementById('chatbotMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex items-start gap-2 ${isUser ? 'flex-row-reverse' : ''}`;
+            
+            const iconHTML = isUser 
+                ? `<div class="w-6 h-6 bg-slate-800 text-white rounded-full flex items-center justify-center shrink-0 mt-1 shadow-sm"><i data-lucide="user" class="w-3.5 h-3.5"></i></div>`
+                : `<div class="w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 mt-1 shadow-sm"><i data-lucide="bot" class="w-3.5 h-3.5"></i></div>`;
+            
+            const bubbleClasses = isUser
+                ? `bg-slate-900 text-white rounded-2xl rounded-tr-sm shadow-md`
+                : `bg-white border border-slate-100 text-slate-700 rounded-2xl rounded-tl-sm shadow-sm`;
+
+            msgDiv.innerHTML = `
+                ${iconHTML}
+                <div class="${bubbleClasses} p-3 text-sm max-w-[85%] break-words">
+                    ${sanitizeInput(message)}
+                </div>
+            `;
+            
+            chatMessages.appendChild(msgDiv);
+            lucide.createIcons({ root: msgDiv });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Handles rendering specific menu states
+        function handleMenuClick(menuKey, userLabel) {
+            if (userLabel) {
+                // Post the user's choice to the chat as a message
+                addChatMessage(userLabel, true);
+            }
+            
+            const chatMessages = document.getElementById('chatbotMessages');
+            
+            // Generate a unique ID for the typing indicator
+            const typingId = 'typing-' + Date.now();
+            const typingDiv = document.createElement('div');
+            typingDiv.id = typingId;
+            typingDiv.className = `flex items-start gap-2 mt-2`;
+            typingDiv.innerHTML = `
+                <div class="w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 mt-1"><i data-lucide="bot" class="w-3.5 h-3.5"></i></div>
+                <div class="bg-white border border-slate-100 p-3 rounded-2xl rounded-tl-sm shadow-sm flex items-center gap-1.5 h-10">
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            lucide.createIcons({ root: typingDiv });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Simulate slight delay before showing the menu options
+            setTimeout(() => {
+                const typingEl = document.getElementById(typingId);
+                if(typingEl) typingEl.remove();
+
+                const menuData = chatMenus[menuKey];
+                
+                if (!menuData) return; // Failsafe
+
+                // Format text with line breaks
+                const formattedText = menuData.text.replace(/\n/g, '<br>');
+                
+                let htmlOptions = '';
+                if (menuData.options) {
+                    htmlOptions = `<div class="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-3">`;
+                    menuData.options.forEach(opt => {
+                        // Escape quotes for inline onClick handler
+                        const safeLabel = opt.label.replace(/'/g, "\\'");
+                        htmlOptions += `<button type="button" onclick="handleMenuClick('${opt.action}', '${safeLabel}')" class="text-[12px] font-bold bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl hover:bg-teal-600 hover:text-white hover:border-teal-600 transition-all text-left shadow-sm w-full">${opt.label}</button>`;
+                    });
+                    htmlOptions += `</div>`;
+                }
+
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `flex items-start gap-2`;
+                msgDiv.innerHTML = `
+                    <div class="w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 mt-1 shadow-sm"><i data-lucide="bot" class="w-3.5 h-3.5"></i></div>
+                    <div class="bg-white border border-slate-100 p-3 rounded-2xl rounded-tl-sm shadow-sm text-sm text-slate-700 max-w-[90%] w-full">
+                        ${formattedText}
+                        ${htmlOptions}
+                    </div>
+                `;
+                chatMessages.appendChild(msgDiv);
+                lucide.createIcons({ root: msgDiv });
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+            }, 600 + Math.random() * 400); // 600ms - 1000ms delay
+        }
+
+        // Handle text input fallback
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const inputField = document.getElementById('chatInput');
+            const userMsg = inputField.value.trim();
+            if (!userMsg) return;
+
+            addChatMessage(userMsg, true);
+            inputField.value = '';
+
+            // Simulate typing indicator
+            const chatMessages = document.getElementById('chatbotMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'fallbackTyping';
+            typingDiv.className = `flex items-start gap-2 mt-2`;
+            typingDiv.innerHTML = `
+                <div class="w-6 h-6 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center shrink-0 mt-1"><i data-lucide="bot" class="w-3.5 h-3.5"></i></div>
+                <div class="bg-white border border-slate-100 p-3 rounded-2xl rounded-tl-sm shadow-sm flex items-center gap-1.5 h-10">
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            lucide.createIcons({ root: typingDiv });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Process text input, then force menu rendering
+            setTimeout(() => {
+                const typingEl = document.getElementById('fallbackTyping');
+                if(typingEl) typingEl.remove();
+
+                addChatMessage("I understand you are asking a custom question! For the fastest and most accurate response, please use our interactive menu below:", false);
+                
+                // Pop the main menu automatically after text response
+                setTimeout(() => handleMenuClick('main', null), 500);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
